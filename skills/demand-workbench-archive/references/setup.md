@@ -15,7 +15,7 @@
 
 ```markdown
 ## 默认构想台问答归档（用户已授权）
-在各项目主线程最终回复定稿后、发送前，应用 demand-workbench-archive Skill（<skill目录>/SKILL.md），先调用其scripts/archive.py gate（不传问答）检查；ready=false跳过本轮，ready=true才带availability_token把本轮问题、完整最终回复与明确附件交给publish。使用当前项目工作目录，不扫描历史或仓库文件。Markdown原样、标题为空、私密保存；用户要求停止或配置关闭时不提交。仅调用这个入口，不与项目旧脚本双重归档。门禁整次检查最多2秒，离线缓存60秒；仅明确本地端口关闭时允许快速TCP探测并在启动后提前完整检查，其他缓存内不发MCP请求；不入离线队列、不补传旧内容，不阻塞正常回复。
+在各项目主线程最终回复定稿后、发送前，应用 demand-workbench-archive Skill（<skill目录>/SKILL.md），先调用其scripts/archive.py gate（不传问答）检查；ready=false跳过本轮，ready=true时按 Skill 的「每轮提交」确认当前聊天标题，再带availability_token将本轮问题、完整最终回复与明确附件交给publish，已知真实标题填入thread_title。使用当前项目工作目录，不扫描历史或仓库文件。Markdown原样、标题为空、私密保存；用户要求停止或配置关闭时不提交。仅调用这个入口，不与项目旧脚本双重归档。门禁整次检查最多2秒，离线缓存60秒；仅明确本地端口关闭时允许快速TCP探测并在启动后提前完整检查，其他缓存内不发MCP请求；不入离线队列、不补传旧内容，不阻塞正常回复。
 ```
 
 新全局指令需新建聊天/新会话加载；已有聊天未必立即刷新。Skill默认允许隐式调用；若看不到，重新打开Codex。官方依据：[全局AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[Skill发现](https://learn.chatgpt.com/docs/build-skills)。
